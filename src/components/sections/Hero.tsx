@@ -1,0 +1,209 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { PERSONAL_INFO } from "@/data/portfolioData";
+
+interface HeroProps {
+  onOpenResume?: () => void;
+}
+
+const HERO_CAPABILITIES = [
+  "Operations Management",
+  "Process Improvement",
+  "CRM & Lead Management",
+  "Workflow Automation",
+  "Reporting & Analytics",
+  "Project Coordination",
+  "AI & Digital Operations",
+];
+
+export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
+  // Parallax cursor tracking (3-8px max for premium feel)
+  const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
+
+  // Dynamic capability text rotator
+  const [capabilityIndex, setCapabilityIndex] = useState(0);
+  const [animState, setAnimState] = useState<"visible" | "exit" | "enter">("visible");
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setAnimState("exit");
+
+      setTimeout(() => {
+        setCapabilityIndex((prev) => (prev + 1) % HERO_CAPABILITIES.length);
+        setAnimState("enter");
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            setAnimState("visible");
+          });
+        });
+      }, 250);
+    }, 2500);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      const { innerWidth, innerHeight } = window;
+      const x = (e.clientX / innerWidth - 0.5) * 2; // -1 to 1
+      const y = (e.clientY / innerHeight - 0.5) * 2;
+      setMouseOffset({ x, y });
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
+  return (
+    <section
+      id="home"
+      className="relative min-h-[95vh] lg:min-h-screen flex flex-col justify-between pt-24 sm:pt-28 pb-6 sm:pb-10 overflow-hidden bg-[#EEF2E6] dark:bg-[#0C0E12] transition-colors select-none"
+    >
+      {/* 2-3 Subtle Circular Outline Elements */}
+      <div
+        className="absolute top-1/4 left-[35%] w-16 h-16 sm:w-24 sm:h-24 rounded-full border border-neutral-400/30 dark:border-white/20 pointer-events-none transition-transform duration-700 ease-out"
+        style={{
+          transform: `translate3d(${mouseOffset.x * 8}px, ${mouseOffset.y * 8}px, 0)`,
+        }}
+      />
+      <div
+        className="absolute top-1/3 right-[32%] w-8 h-8 rounded-full border border-neutral-400/25 dark:border-white/15 pointer-events-none transition-transform duration-700 ease-out"
+        style={{
+          transform: `translate3d(${mouseOffset.x * -6}px, ${mouseOffset.y * -6}px, 0)`,
+        }}
+      >
+        <span className="absolute inset-2 rounded-full bg-neutral-400/20 dark:bg-white/10" />
+      </div>
+      <div
+        className="absolute top-[48%] left-[28%] w-3 h-3 rounded-full bg-neutral-400/40 dark:bg-white/20 pointer-events-none transition-transform duration-700 ease-out"
+        style={{
+          transform: `translate3d(${mouseOffset.x * 10}px, ${mouseOffset.y * 10}px, 0)`,
+        }}
+      />
+
+      {/* Tiny Text Element near portrait: "Operations + Technology" */}
+      <div
+        className="hidden md:block absolute top-[22%] right-[26%] text-[10px] sm:text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400 pointer-events-none transition-transform duration-500"
+        style={{
+          transform: `translate3d(${mouseOffset.x * 4}px, ${mouseOffset.y * 4}px, 0)`,
+        }}
+      >
+        Operations <span className="text-purple-accent font-bold">+</span> Technology
+      </div>
+
+      {/* GIANT BACKGROUND OUTLINED TYPOGRAPHY: MAHIR */}
+      <div
+        className="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden transition-transform duration-500 ease-out"
+        style={{
+          transform: `translate3d(${mouseOffset.x * 2.5}px, ${mouseOffset.y * 2}px, 0)`,
+        }}
+      >
+        <h1 className="text-[28vw] sm:text-[25vw] lg:text-[24vw] font-black tracking-tighter text-outline select-none leading-none opacity-90 dark:opacity-75 uppercase transform -translate-y-4 sm:-translate-y-8 font-sans">
+          MAHIR
+        </h1>
+      </div>
+
+      {/* CENTER PORTRAIT (Overlapping Giant Typography) */}
+      <div className="relative z-10 flex-1 flex items-end justify-center pointer-events-none mt-6 sm:mt-10 lg:mt-0">
+        <div
+          className="relative w-[340px] sm:w-[480px] md:w-[560px] lg:w-[680px] xl:w-[740px] max-w-[95vw] pointer-events-auto transition-transform duration-500 ease-out flex justify-center"
+          style={{
+            transform: `translate3d(${mouseOffset.x * 6}px, ${mouseOffset.y * 5}px, 0)`,
+          }}
+        >
+          {/* Subtle soft gradient glow behind Mahir's silhouette */}
+          <div className="absolute inset-0 -bottom-10 bg-purple-accent/10 dark:bg-purple-accent/15 blur-3xl rounded-full pointer-events-none -z-10" />
+
+          <Image
+            src="/mahir-cutout.png"
+            alt="Mahir Belim - Operations Executive"
+            width={740}
+            height={740}
+            priority
+            className="w-full h-auto object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.12)] dark:drop-shadow-[0_20px_40px_rgba(0,0,0,0.4)]"
+          />
+        </div>
+      </div>
+
+      {/* LOWER HERO INFORMATION BAR (Left Information + Right CTA) */}
+      <div className="relative z-20 max-w-6xl mx-auto w-full px-5 sm:px-8 mt-4 sm:mt-0">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          
+          {/* LEFT HERO INFORMATION BLOCK */}
+          <div className="flex flex-col items-start space-y-1 sm:space-y-1.5 max-w-sm">
+            <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400 font-semibold">
+              Currently
+            </span>
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#121316] dark:text-white">
+              Operations Executive
+            </h2>
+            <p className="text-xs sm:text-sm font-medium text-neutral-600 dark:text-neutral-300">
+              Talent Flow Technologies Private Limited
+            </p>
+            <p className="text-xs text-neutral-500 dark:text-neutral-400">
+              Ahmedabad, India
+            </p>
+
+            {/* Dynamic Capability Text Element */}
+            <div className="pt-2.5 sm:pt-3 flex flex-col items-start select-none">
+              <span className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium mb-1">
+                I work across
+              </span>
+              <div className="h-7 sm:h-8 flex items-center overflow-hidden">
+                <div
+                  className={`flex items-center gap-2 font-extrabold text-base sm:text-lg text-purple-accent tracking-tight transition-all ${
+                    animState === "visible"
+                      ? "opacity-100 translate-y-0 duration-350 ease-out"
+                      : animState === "exit"
+                      ? "opacity-0 -translate-y-2.5 duration-250 ease-in"
+                      : "opacity-0 translate-y-2.5 duration-0"
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-accent shrink-0" />
+                  <span>{HERO_CAPABILITIES[capabilityIndex]}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT HERO CTA BLOCK */}
+          <div className="flex flex-col items-start md:items-end space-y-3 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
+              <a
+                href="https://www.linkedin.com/in/mahirbelim/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-purple-accent hover:bg-purple-hover text-white font-semibold text-sm shadow-md shadow-purple-500/20 hover:shadow-purple-500/35 hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.98] text-center"
+              >
+                <span>LinkedIn</span>
+                <span className="text-base leading-none">↗</span>
+              </a>
+
+              <a
+                href="mailto:belimmahir05@gmail.com"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white dark:bg-[#14171F] hover:bg-neutral-50 dark:hover:bg-[#1A1E29] text-[#121316] dark:text-white border border-neutral-300/80 dark:border-white/10 font-semibold text-sm hover:text-purple-accent hover:border-purple-accent/40 shadow-sm hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.98] text-center"
+              >
+                <span>Email</span>
+                <span className="text-base leading-none">↗</span>
+              </a>
+            </div>
+
+            <Link
+              href="#projects"
+              className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-300 hover:text-purple-accent transition-colors self-start md:self-end"
+            >
+              <span>View My Work</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+};
