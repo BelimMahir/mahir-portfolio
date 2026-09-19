@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUp } from "lucide-react";
 import { LinkedInIcon } from "@/components/ui/Icons";
 
@@ -29,14 +28,8 @@ export const Footer: React.FC = () => {
           {/* Brand Info */}
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-md overflow-hidden shadow-sm flex-shrink-0">
-                <Image
-                  src="/mb-logo.png"
-                  alt="Mahir Belim MB Logo"
-                  width={28}
-                  height={28}
-                  className="w-full h-full object-cover"
-                />
+              <div className="w-7 h-7 rounded-md bg-[#121316] dark:bg-white text-white dark:text-[#121316] flex items-center justify-center font-black text-xs">
+                MB
               </div>
               <h3 className="text-xl font-black text-[#121316] dark:text-white tracking-tight">
                 Mahir Belim
