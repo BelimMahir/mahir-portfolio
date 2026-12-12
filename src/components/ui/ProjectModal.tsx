@@ -21,8 +21,9 @@ import {
   BarChart3,
   Calendar,
   FileText,
+  ArrowUpRight,
 } from "lucide-react";
-import { ProjectItem } from "@/data/portfolioData";
+import { ProjectItem, PROJECTS } from "@/data/portfolioData";
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -53,6 +54,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
   if (!project || !isOpen) return null;
 
+  const projectIdx = PROJECTS.findIndex((p) => p.id === project.id);
+  const projectNumber = `0${projectIdx >= 0 ? projectIdx + 1 : 1}`;
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto bg-black/75 backdrop-blur-md animate-fadeIn">
       <div className="relative w-full max-w-4xl lg:max-w-5xl max-h-[90vh] flex flex-col bg-white dark:bg-[#0E1117] border border-black/[0.08] dark:border-white/10 rounded-3xl shadow-2xl overflow-hidden text-[#121316] dark:text-neutral-100 transition-colors">
@@ -61,7 +65,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
         <div className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 border-b border-black/[0.06] dark:border-white/10 bg-white/95 dark:bg-[#0E1117]/95 backdrop-blur-md">
           <div className="flex items-center gap-3">
             <span className="px-3 py-1 text-xs font-mono font-bold uppercase tracking-wider rounded-full bg-purple-accent/10 text-purple-accent border border-purple-accent/20">
-              Case Study // Project 01
+              {`Case Study // Project ${projectNumber}`}
             </span>
             <span className="hidden md:inline-block text-xs font-mono text-neutral-400 dark:text-neutral-500">
               {project.category}
@@ -411,14 +415,27 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
         {/* Sticky Footer */}
         <div className="sticky bottom-0 z-20 flex items-center justify-between px-6 py-4 border-t border-black/[0.06] dark:border-white/10 bg-white/95 dark:bg-[#0E1117]/95 backdrop-blur-md">
           <span className="text-xs font-mono text-neutral-400">
-            Project 01 // Operations Portfolio
+            {`Project ${projectNumber} // Operations Portfolio`}
           </span>
-          <button
-            onClick={onClose}
-            className="px-5 py-2.5 text-xs font-bold text-white bg-[#121316] dark:bg-white dark:text-[#121316] hover:bg-purple-accent dark:hover:bg-purple-accent dark:hover:text-white rounded-full transition-all duration-300"
-          >
-            Close Case Study
-          </button>
+          <div className="flex items-center gap-3">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold text-white bg-purple-accent hover:bg-purple-hover rounded-full transition-all duration-300"
+              >
+                <span>Live Demo</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            )}
+            <button
+              onClick={onClose}
+              className="px-5 py-2.5 text-xs font-bold text-white bg-[#121316] dark:bg-white dark:text-[#121316] hover:bg-purple-accent dark:hover:bg-purple-accent dark:hover:text-white rounded-full transition-all duration-300"
+            >
+              Close Case Study
+            </button>
+          </div>
         </div>
 
       </div>

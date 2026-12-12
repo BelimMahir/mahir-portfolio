@@ -19,6 +19,7 @@ export interface ProjectItem {
   tags: string[];
   cardTags?: string[];
   technologies?: string[];
+  liveUrl?: string;
   buttonText?: string;
   keyWorkflow?: string[];
   keyFeatures?: { title: string; description: string }[];
@@ -160,7 +161,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: "petpooja",
-    role: "Trainee – Operations",
+    role: "Operations Executive",
     company: "Petpooja (Prayosha Food Services Private Limited)",
     period: "April 2025 – May 2026",
     location: "Ahmedabad, Gujarat, India",
@@ -229,6 +230,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "influencer-calling-tracker",
     title: "Influencer Calling Tracker",
     category: "CRM • Operations • Lead Management • Calling Workflow",
+    liveUrl: "https://influencers-call-tracker.vercel.app/",
     description:
       "A web-based CRM system designed to manage the complete influencer calling workflow — from lead import and caller assignment to call tracking, follow-ups, onboarding status and performance reporting.",
     cardDescription:
@@ -245,14 +247,23 @@ export const PROJECTS: ProjectItem[] = [
       "Workflow Design",
       "Reporting",
       "Dashboard",
+      "JavaScript",
+      "Supabase",
+      "Vercel",
     ],
     cardTags: [
       "CRM",
       "Operations",
       "Influencer Management",
       "Call Tracking",
+      "JavaScript",
+      "Supabase",
+      "Vercel",
     ],
     technologies: [
+      "JavaScript",
+      "Supabase (Database)",
+      "Vercel (Deployment)",
       "Web CRM",
       "Lead Pipeline",
       "Call Tracking",
@@ -378,6 +389,9 @@ export const PROJECTS: ProjectItem[] = [
       "Provided leadership complete real-time visibility into daily outreach velocity and caller workloads.",
     ],
     systemComponents: [
+      "JavaScript Application Layer",
+      "Supabase Database",
+      "Vercel Deployment",
       "Centralized Web CRM Architecture",
       "CSV Data Ingestion & Field Mapping Engine",
       "Lead Distribution & Assignment Rules",
@@ -397,7 +411,137 @@ export const PROJECTS: ProjectItem[] = [
         "Role-specific dashboards for Callers (assigned queue, follow-ups) and Admins (team workload, call totals, exportable reports).",
       ],
       architecture:
-        "Web CRM System • Relational Lead Database • Role-Based Dashboards • CSV/Excel Export",
+        "JavaScript Web CRM • Supabase Database • Vercel Deployment • Role-Based Dashboards • CSV/Excel Export",
+    },
+  },
+  {
+    id: "creatorpulse-hub",
+    title: "CreatorPulse — Influencer Operations Dashboard",
+    category: "Multi-Brand Influencer & Campaign Management Platform",
+    liveUrl: "https://hireinfluencers.netlify.app/?demo=true",
+    description:
+      "Built a multi-brand influencer management dashboard supporting 3 workspaces (AI Clap Studio, CFO Yantra, Talent Paw) with live search, category/status/date filters, pagination, and dynamic brand theming. Implemented full-stack CRUD, CSV bulk import/export, video deliverable & payment QR code uploads via Supabase Storage, and ad-code tracking with one-click copy for marketing teams.",
+    cardDescription:
+      "Multi-brand influencer & campaign management platform supporting 3 workspaces (AI Clap Studio, CFO Yantra, Talent Paw) with Supabase Storage, ad-code tracking, and PIN-protected modes.",
+    objective:
+      "Centralize multi-brand influencer operations, video deliverables, payment QR records, ad-code tracking, and KPI reporting across 3 workspaces in one unified full-stack platform.",
+    tags: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Supabase",
+      "PostgreSQL",
+      "Netlify",
+      "Multi-Workspace",
+      "Campaign Management",
+    ],
+    cardTags: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Supabase",
+      "Netlify",
+    ],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Supabase (PostgreSQL & Storage)",
+      "Netlify",
+    ],
+    buttonText: "View Case Study →",
+    keyWorkflow: [
+      "Workspace Selection",
+      "CSV / CRUD Entry",
+      "Deliverables & QR Upload",
+      "Ad-Code Tracking",
+      "PIN Mode Control",
+      "Payment & KPI Reporting",
+    ],
+    keyFeatures: [
+      {
+        title: "Multi-Brand Workspaces",
+        description:
+          "Supports 3 workspaces (AI Clap Studio, CFO Yantra, Talent Paw) with dynamic brand theming.",
+      },
+      {
+        title: "Live Search & Filters",
+        description:
+          "Filter creators with live search, category/status/date filters, and pagination.",
+      },
+      {
+        title: "Full-Stack CRUD & CSV",
+        description:
+          "Complete create, read, update, and delete workflows with CSV bulk import and export.",
+      },
+      {
+        title: "Supabase Storage Uploads",
+        description:
+          "Upload video deliverables and payment QR codes directly via Supabase Storage.",
+      },
+      {
+        title: "Ad-Code Tracking",
+        description:
+          "Track influencer ad codes with one-click copy for marketing teams.",
+      },
+      {
+        title: "PIN-Protected Edit Mode",
+        description:
+          "Securely switch between PIN-protected Edit Mode and View-Only Mode.",
+      },
+      {
+        title: "Automated Payment & KPI Reporting",
+        description:
+          "Automated payment and KPI reporting with direct Supabase PostgreSQL syncing.",
+      },
+      {
+        title: "Responsive Dark / Light UI",
+        description:
+          "Responsive dark/light interface deployed on Netlify for seamless daily operations.",
+      },
+    ],
+    myRole: [
+      "Full-Stack Architecture",
+      "Multi-Workspace Design",
+      "Database & Storage Setup",
+      "CRUD & CSV Workflows",
+      "Ad-Code & Payment Tracking",
+      "PIN Access Control",
+      "UI/UX & Deployment",
+    ],
+    operationalImpact: [
+      "Unified 3 separate brand influencer pipelines (AI Clap Studio, CFO Yantra, Talent Paw) into one workspace-isolated dashboard.",
+      "Streamlined marketing team handoff with one-click ad-code copying and centralized video deliverable storage.",
+      "Simplified payout tracking by storing payment QR codes and automated payment/KPI reporting directly alongside creator records.",
+      "Protected live campaign data from accidental edits using PIN-protected Edit Mode vs. View-Only Mode.",
+    ],
+    systemComponents: [
+      "React & TypeScript Frontend",
+      "Tailwind CSS Dynamic Brand Theming",
+      "Node.js & Express Backend",
+      "Supabase PostgreSQL Database",
+      "Supabase Storage (Deliverables & QR)",
+      "Netlify Cloud Deployment",
+    ],
+    caseStudy: {
+      problem:
+        "Managing influencer campaigns across multiple brands (AI Clap Studio, CFO Yantra, Talent Paw) created fragmented workflows for tracking video deliverables, payment QR codes, ad codes, and campaign statuses.",
+      solution:
+        "Built CreatorPulse Hub — a full-stack multi-brand influencer operations dashboard with React, TypeScript, Tailwind CSS, Node.js, Express, and Supabase (PostgreSQL & Storage), deployed on Netlify with direct Supabase syncing.",
+      features: [
+        "3 brand workspaces (AI Clap Studio, CFO Yantra, Talent Paw) with dynamic brand theming, live search, category/status/date filters, and pagination.",
+        "Full-stack CRUD, CSV bulk import/export, and video deliverable & payment QR code uploads via Supabase Storage.",
+        "Ad-code tracking with one-click copy for marketing teams and automated payment/KPI reporting.",
+        "PIN-protected Edit Mode vs. View-Only Mode in a responsive dark/light UI deployed on Netlify.",
+      ],
+      architecture:
+        "React • TypeScript • Tailwind CSS • Node.js • Express • Supabase (PostgreSQL & Storage) • Netlify",
     },
   },
 ];

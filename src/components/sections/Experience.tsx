@@ -11,7 +11,7 @@ export const Experience: React.FC = () => {
       role: "Operations Executive",
       company: "Talent Flow Technologies Private Limited",
       website: "https://talentpaw.com",
-      logo: "/logos/talentflow.svg",
+      logo: "/logos/talentflow.jpg",
       period: "2026 – Present",
       isCurrent: true,
       description:
@@ -29,7 +29,7 @@ export const Experience: React.FC = () => {
     },
     {
       id: "petpooja",
-      role: "Trainee – Operations",
+      role: "Operations Executive",
       company: "Petpooja (Prayosha Food Services Private Limited)",
       website: "https://www.petpooja.com",
       logo: "/logos/petpooja.svg",
