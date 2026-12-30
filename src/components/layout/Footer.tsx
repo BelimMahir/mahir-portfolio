@@ -20,7 +20,7 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-[#FAF9F5] dark:bg-[#0C0E12] border-t border-black/[0.06] dark:border-white/10 pt-16 pb-12 transition-colors">
+    <footer className="bg-[#FAF9F5] dark:bg-[#0C0E12] border-t border-black/[0.06] dark:border-white/10 pt-16 pb-24 sm:pb-28 transition-colors">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-12 border-b border-neutral-200/80 dark:border-white/5">

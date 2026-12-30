@@ -62,7 +62,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   return (
     <section
       id="home"
-      className="relative min-h-[95vh] lg:min-h-screen flex flex-col justify-between pt-24 sm:pt-28 pb-6 sm:pb-10 overflow-hidden bg-[#EEF2E6] dark:bg-[#0C0E12] transition-colors select-none"
+      className="relative min-h-[100svh] flex flex-col justify-between pt-12 sm:pt-16 pb-24 sm:pb-24 overflow-hidden bg-[#EEF2E6] dark:bg-[#0C0E12] transition-colors select-none"
     >
       {/* 2-3 Subtle Circular Outline Elements */}
       <div
@@ -88,7 +88,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 
       {/* Floating Pill Badge: "Operations + Technology" */}
       <div
-        className="hidden sm:inline-flex items-center gap-2 absolute top-8 sm:top-10 right-6 sm:right-12 lg:right-[12%] z-20 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-white/[0.06] backdrop-blur-md border border-black/[0.08] dark:border-white/[0.12] shadow-sm text-[10px] sm:text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-300 pointer-events-none transition-transform duration-500"
+        className="inline-flex items-center gap-2 absolute top-4 right-4 sm:top-10 sm:right-12 lg:right-[12%] z-20 px-3 py-1.5 sm:px-3.5 rounded-full bg-white/80 dark:bg-white/[0.06] backdrop-blur-md border border-black/[0.08] dark:border-white/[0.12] shadow-sm text-[10px] sm:text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-300 pointer-events-none transition-transform duration-500"
         style={{
           transform: `translate3d(${mouseOffset.x * 4}px, ${mouseOffset.y * 4}px, 0)`,
         }}
@@ -139,12 +139,24 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           
           {/* LEFT HERO INFORMATION BLOCK */}
           <div className="flex flex-col items-start space-y-1 sm:space-y-1.5 max-w-sm">
+            <div className="mb-2 sm:mb-2.5">
+              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-purple-accent font-semibold block mb-0.5">
+                Hello, I&apos;m
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black tracking-tight leading-[1.08] text-[#121316] dark:text-white">
+                Mahir{" "}
+                <span className="bg-gradient-to-r from-purple-accent via-violet-500 to-indigo-500 bg-clip-text text-transparent">
+                  Belim
+                </span>
+              </h2>
+            </div>
+
             <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400 font-semibold">
               Currently
             </span>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#121316] dark:text-white">
+            <h3 className="text-base sm:text-lg font-bold tracking-tight text-[#121316] dark:text-white">
               Operations Executive
-            </h2>
+            </h3>
             <p className="text-xs sm:text-sm font-medium text-neutral-600 dark:text-neutral-300">
               Talent Flow Technologies Private Limited
             </p>

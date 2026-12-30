@@ -52,7 +52,12 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
   const [activeSection, setActiveSection] = useState<string>("home");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [mouseX, setMouseX] = useState<number | null>(null);
+  const [canHover, setCanHover] = useState(false);
   const slotRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  useEffect(() => {
+    setCanHover(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+  }, []);
 
   useEffect(() => {
     const sectionIds = ["home", "about", "experience", "projects", "skills", "contact"];
@@ -138,7 +143,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
   ];
 
   const getDockMetrics = (id: string) => {
-    if (mouseX === null) {
+    if (!canHover || mouseX === null) {
       return { scale: 1, lift: 0, extraSpace: 0 };
     }
     const slot = slotRefs.current[id];
@@ -167,7 +172,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
     const isHovered = hoveredId === item.id;
     const { scale, lift, extraSpace } = getDockMetrics(item.id);
 
-    const buttonClasses = `relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl border transition-[background-color,border-color,color,box-shadow] duration-200 ${
+    const buttonClasses = `relative flex items-center justify-center w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl border transition-[background-color,border-color,color,box-shadow] duration-200 ${
       isActive
         ? "bg-purple-accent/15 dark:bg-purple-accent/20 border-purple-accent/50 text-purple-accent shadow-[0_0_20px_rgba(139,92,246,0.28)]"
         : isHovered
@@ -227,7 +232,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
           <button
             type="button"
             onClick={onToggleDarkMode}
-            onMouseEnter={() => setHoveredId(item.id)}
+            onMouseEnter={() => canHover && setHoveredId(item.id)}
             onMouseLeave={() => setHoveredId(null)}
             style={transformStyle}
             className={buttonClasses}
@@ -240,7 +245,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
             href={item.href}
             target={item.external ? "_blank" : undefined}
             rel={item.external ? "noopener noreferrer" : undefined}
-            onMouseEnter={() => setHoveredId(item.id)}
+            onMouseEnter={() => canHover && setHoveredId(item.id)}
             onMouseLeave={() => setHoveredId(null)}
             style={transformStyle}
             className={buttonClasses}
@@ -259,17 +264,17 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
       className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-1rem)]"
     >
       <div
-        onMouseMove={(e) => setMouseX(e.clientX)}
+        onMouseMove={(e) => canHover && setMouseX(e.clientX)}
         onMouseLeave={() => {
           setMouseX(null);
           setHoveredId(null);
         }}
-        className="flex items-center gap-2 sm:gap-3.5 px-3 py-2.5 sm:px-5 sm:py-3 rounded-2xl sm:rounded-[24px] bg-white/85 dark:bg-[#12141C]/85 backdrop-blur-xl border border-black/[0.08] dark:border-white/[0.12] shadow-[0_12px_40px_rgba(0,0,0,0.14)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.55)]"
+        className="flex items-center gap-1 sm:gap-3.5 px-2 py-1.5 sm:px-5 sm:py-3 rounded-2xl sm:rounded-[24px] bg-white/85 dark:bg-[#12141C]/85 backdrop-blur-xl border border-black/[0.08] dark:border-white/[0.12] shadow-[0_12px_40px_rgba(0,0,0,0.14)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.55)]"
       >
         {navItems.map(renderDockItem)}
 
         {/* Subtle Divider */}
-        <div className="w-px h-6 sm:h-7 bg-black/10 dark:bg-white/10 mx-1 sm:mx-1.5 shrink-0" />
+        <div className="w-px h-5 sm:h-7 bg-black/10 dark:bg-white/10 mx-0.5 sm:mx-1.5 shrink-0" />
 
         {actionItems.map(renderDockItem)}
       </div>
