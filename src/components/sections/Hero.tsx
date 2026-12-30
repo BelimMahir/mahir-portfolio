@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 
 interface HeroProps {
@@ -86,14 +86,17 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
         }}
       />
 
-      {/* Tiny Text Element near portrait: "Operations + Technology" */}
+      {/* Floating Pill Badge: "Operations + Technology" */}
       <div
-        className="hidden md:block absolute top-[22%] right-[26%] text-[10px] sm:text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400 pointer-events-none transition-transform duration-500"
+        className="hidden sm:inline-flex items-center gap-2 absolute top-8 sm:top-10 right-6 sm:right-12 lg:right-[12%] z-20 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-white/[0.06] backdrop-blur-md border border-black/[0.08] dark:border-white/[0.12] shadow-sm text-[10px] sm:text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-300 pointer-events-none transition-transform duration-500"
         style={{
           transform: `translate3d(${mouseOffset.x * 4}px, ${mouseOffset.y * 4}px, 0)`,
         }}
       >
-        Operations <span className="text-purple-accent font-bold">+</span> Technology
+        <span className="w-1.5 h-1.5 rounded-full bg-purple-accent animate-pulse" />
+        <span>
+          Operations <span className="text-purple-accent font-bold">+</span> Technology
+        </span>
       </div>
 
       {/* GIANT BACKGROUND OUTLINED TYPOGRAPHY: MAHIR */}
@@ -178,18 +181,21 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 href="https://www.linkedin.com/in/mahirbelim/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-purple-accent hover:bg-purple-hover text-white font-semibold text-sm shadow-md shadow-purple-500/20 hover:shadow-purple-500/35 hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.98] text-center"
+                className="group inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-purple-accent to-indigo-600 hover:from-purple-hover hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.98] text-center"
               >
                 <span>LinkedIn</span>
-                <span className="text-base leading-none">↗</span>
+                <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center group-hover:bg-white/30 transition-colors">
+                  <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </span>
               </a>
 
               <a
                 href="mailto:belimmahir05@gmail.com"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white dark:bg-[#14171F] hover:bg-neutral-50 dark:hover:bg-[#1A1E29] text-[#121316] dark:text-white border border-neutral-300/80 dark:border-white/10 font-semibold text-sm hover:text-purple-accent hover:border-purple-accent/40 shadow-sm hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.98] text-center"
+                className="group inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-white/90 dark:bg-[#14171F]/90 backdrop-blur-md hover:bg-white dark:hover:bg-[#1A1E29] text-[#121316] dark:text-white border border-neutral-300/80 dark:border-white/15 font-semibold text-sm hover:text-purple-accent hover:border-purple-accent/50 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.98] text-center"
               >
+                <Mail className="w-4 h-4 text-purple-accent" />
                 <span>Email</span>
-                <span className="text-base leading-none">↗</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-purple-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </a>
             </div>
 

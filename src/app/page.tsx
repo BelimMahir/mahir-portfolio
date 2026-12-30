@@ -1,7 +1,10 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Navbar } from "@/components/layout/Navbar";
+import { FloatingDock } from "@/components/layout/FloatingDock";
+import { CustomCursor } from "@/components/ui/CustomCursor";
+import { AnimatedBackground } from "@/components/ui/AnimatedBackground";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Experience } from "@/components/sections/Experience";
@@ -29,24 +32,25 @@ export default function Home() {
     }
   }, [darkMode]);
 
-  const handleOpenContact = () => {
-    const contactSection = document.getElementById("contact");
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <div className="relative min-h-screen bg-[#EEF2E6] dark:bg-[#0C0E12] text-[#121316] dark:text-neutral-100 transition-colors selection:bg-purple-accent/20 selection:text-purple-accent font-sans">
-      {/* Editorial Floating Rounded Navbar */}
-      <Navbar
-        onOpenContact={handleOpenContact}
+      {/* Top Scroll Progress Bar & Section Reveal */}
+      <ScrollProgress />
+
+      {/* Animated Ambient Particle & Orb Background */}
+      <AnimatedBackground />
+
+      {/* Custom 3D Cursor & Trailing Pointer */}
+      <CustomCursor />
+
+      {/* macOS-style Floating Bottom Dock Navigation */}
+      <FloatingDock
         darkMode={darkMode}
         onToggleDarkMode={() => setDarkMode(!darkMode)}
       />
 
       {/* Main Content */}
-      <main>
+      <main className="relative z-10">
         {/* Hero Section: Centered Portrait, Giant Outlined Typography, Parallax */}
         <Hero onOpenResume={() => setIsResumeOpen(true)} />
 
