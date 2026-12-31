@@ -10,6 +10,52 @@ interface Ripple {
 
 const TRAIL_COUNT = 6;
 
+const ArrowPointerCursor: React.FC = () => (
+  <svg
+    width="34"
+    height="34"
+    viewBox="0 0 36 36"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className="w-[32px] h-[32px] sm:w-[34px] sm:h-[34px] select-none"
+    style={{
+      filter:
+        "drop-shadow(0 0 2px rgba(255, 255, 255, 0.98)) drop-shadow(0 0 7px rgba(255, 255, 255, 0.85)) drop-shadow(0 0 14px rgba(255, 255, 255, 0.55))",
+    }}
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="arrowBlackFill" x1="6" y1="5" x2="26" y2="29" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#2A2A32" />
+        <stop offset="100%" stopColor="#09090C" />
+      </linearGradient>
+    </defs>
+    {/* Glossy black arrow with white neon border */}
+    <path
+      d="M7.5 5.5L25.5 14.5C27.2 15.3 27.1 17.8 25.3 18.4L19.4 20.4L24.5 25.5C25.5 26.5 25.5 28.1 24.5 29.1C23.5 30.1 21.9 30.1 20.9 29.1L15.8 24L13.8 29.9C13.2 31.7 10.7 31.8 9.9 30.1L5.4 8.1C4.9 6.3 6.1 4.8 7.5 5.5Z"
+      fill="url(#arrowBlackFill)"
+      stroke="#FFFFFF"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    {/* Subtle specular highlight */}
+    <path
+      d="M9.5 9.5L12 21.5"
+      stroke="rgba(255,255,255,0.28)"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+    />
+    {/* 3 click accent dashes */}
+    <path
+      d="M27.5 22.5L30.5 21.5M28.5 26L31.5 26M27 29.2L29.5 31"
+      stroke="#FFFFFF"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
 const HandPointerCursor: React.FC = () => (
   <svg
     width="34"
@@ -26,8 +72,8 @@ const HandPointerCursor: React.FC = () => (
   >
     <defs>
       <linearGradient id="handFill" x1="8" y1="4" x2="26" y2="28" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#7C9BFF" />
-        <stop offset="100%" stopColor="#5B6EF5" />
+        <stop offset="0%" stopColor="#2A2A32" />
+        <stop offset="100%" stopColor="#09090C" />
       </linearGradient>
     </defs>
     {/* White neon outer border */}
@@ -42,7 +88,7 @@ const HandPointerCursor: React.FC = () => (
     {/* Subtle highlight on index finger */}
     <path
       d="M12.2 6.2V12.5"
-      stroke="rgba(255,255,255,0.45)"
+      stroke="rgba(255,255,255,0.35)"
       strokeWidth="1.4"
       strokeLinecap="round"
     />
@@ -175,7 +221,7 @@ export const CustomCursor: React.FC = () => {
             ref={(el) => {
               trailRefs.current[idx] = el;
             }}
-            className="pointer-events-none fixed top-0 left-0 z-[9996] rounded-full bg-purple-accent/80 shadow-[0_0_10px_rgba(139,92,246,0.75)] transition-opacity duration-150"
+            className="pointer-events-none fixed top-0 left-0 z-[9996] rounded-full bg-neutral-900/75 dark:bg-white/80 shadow-[0_0_8px_rgba(255,255,255,0.8)] transition-opacity duration-150"
             style={{
               width: `${size}px`,
               height: `${size}px`,
@@ -193,10 +239,10 @@ export const CustomCursor: React.FC = () => {
           visible ? "opacity-100" : "opacity-0"
         } ${
           isPointer
-            ? "w-11 h-11 border-white/85 bg-purple-accent/10 shadow-[0_0_16px_rgba(255,255,255,0.55),0_0_24px_rgba(139,92,246,0.4)]"
+            ? "w-11 h-11 border-white/90 bg-black/10 shadow-[0_0_16px_rgba(255,255,255,0.75)]"
             : isPressed
-            ? "w-7 h-7 border-white/90 shadow-[0_0_14px_rgba(255,255,255,0.7)]"
-            : "w-9 h-9 border-purple-accent/55 shadow-[0_0_14px_rgba(139,92,246,0.35)]"
+            ? "w-7 h-7 border-white/95 shadow-[0_0_14px_rgba(255,255,255,0.85)]"
+            : "w-9 h-9 border-neutral-900/45 dark:border-white/60 shadow-[0_0_12px_rgba(255,255,255,0.5)]"
         }`}
         style={{
           transform: "translate3d(-100px, -100px, 0) translate(-50%, -50%)",
@@ -233,23 +279,7 @@ export const CustomCursor: React.FC = () => {
               : `translate(-7px, -5px) scale(${isPressed ? 0.88 : 1})`,
           }}
         >
-          {isPointer ? (
-            <HandPointerCursor />
-          ) : (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src="/cursor.png"
-              alt=""
-              width={34}
-              height={34}
-              draggable={false}
-              className="w-[32px] h-[32px] sm:w-[34px] sm:h-[34px] object-contain select-none"
-              style={{
-                filter:
-                  "drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.98)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.85)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.55))",
-              }}
-            />
-          )}
+          {isPointer ? <HandPointerCursor /> : <ArrowPointerCursor />}
         </div>
       </div>
     </>

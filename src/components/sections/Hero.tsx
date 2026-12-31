@@ -99,22 +99,22 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
         </span>
       </div>
 
-      {/* GIANT BACKGROUND OUTLINED TYPOGRAPHY: MAHIR */}
-      <div
-        className="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden transition-transform duration-500 ease-out"
-        style={{
-          transform: `translate3d(${mouseOffset.x * 2.5}px, ${mouseOffset.y * 2}px, 0)`,
-        }}
-      >
-        <h1 className="text-[28vw] sm:text-[25vw] lg:text-[24vw] font-black tracking-tighter text-outline select-none leading-none opacity-90 dark:opacity-75 uppercase transform -translate-y-4 sm:-translate-y-8 font-sans">
-          MAHIR
-        </h1>
-      </div>
-
-      {/* CENTER PORTRAIT (Overlapping Giant Typography) */}
-      <div className="relative z-10 flex-1 flex items-end justify-center pointer-events-none mt-6 sm:mt-10 lg:mt-0">
+      {/* CENTER PORTRAIT STAGE + GIANT BACKGROUND TYPOGRAPHY */}
+      <div className="relative z-10 flex-1 flex items-end justify-center pointer-events-none mt-6 sm:mt-8 lg:mt-0">
+        {/* GIANT BACKGROUND OUTLINED TYPOGRAPHY: MAHIR (Anchored behind portrait) */}
         <div
-          className="relative w-[340px] sm:w-[480px] md:w-[560px] lg:w-[680px] xl:w-[740px] max-w-[95vw] pointer-events-auto transition-transform duration-500 ease-out flex justify-center"
+          className="absolute inset-0 flex items-start sm:items-center justify-center pt-10 sm:pt-0 pointer-events-none z-0 overflow-hidden transition-transform duration-500 ease-out"
+          style={{
+            transform: `translate3d(${mouseOffset.x * 2.5}px, ${mouseOffset.y * 2}px, 0)`,
+          }}
+        >
+          <h1 className="text-[29vw] sm:text-[26vw] lg:text-[24vw] font-black tracking-tight text-outline select-none leading-none opacity-100 uppercase font-sans">
+            MAHIR
+          </h1>
+        </div>
+
+        <div
+          className="relative z-10 w-[290px] sm:w-[460px] md:w-[540px] lg:w-[660px] xl:w-[720px] max-w-[92vw] pointer-events-auto transition-transform duration-500 ease-out flex justify-center"
           style={{
             transform: `translate3d(${mouseOffset.x * 6}px, ${mouseOffset.y * 5}px, 0)`,
           }}
@@ -128,7 +128,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             width={740}
             height={740}
             priority
-            className="w-full h-auto object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.12)] dark:drop-shadow-[0_20px_40px_rgba(0,0,0,0.4)]"
+            className="w-full h-auto object-contain [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] drop-shadow-[0_20px_40px_rgba(0,0,0,0.12)] dark:drop-shadow-[0_20px_40px_rgba(0,0,0,0.4)]"
           />
         </div>
       </div>
