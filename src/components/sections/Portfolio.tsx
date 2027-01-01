@@ -241,7 +241,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
           {PROJECTS.map((project, index) => (
             <div
               key={project.id}
-              className="group p-8 sm:p-12 rounded-3xl bg-white dark:bg-[#14171F] border border-neutral-200/80 dark:border-white/10 hover:border-purple-accent/40 dark:hover:border-purple-accent/40 transition-all duration-300 shadow-sm hover:shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+              className="group p-5 sm:p-8 lg:p-12 rounded-3xl bg-white dark:bg-[#14171F] border border-neutral-200/80 dark:border-white/10 hover:border-purple-accent/40 dark:hover:border-purple-accent/40 transition-all duration-300 shadow-sm hover:shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center"
             >
               {/* Left Column: Details */}
               <div className="lg:col-span-6 flex flex-col justify-between h-full space-y-6">
@@ -305,7 +305,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
               </div>
 
               {/* Right Column: Large Dashboard-style Visual Container */}
-              <div className="lg:col-span-6 h-80 sm:h-96 rounded-2xl bg-neutral-950 border border-neutral-800 p-2 sm:p-2.5 overflow-hidden shadow-lg group-hover:border-purple-accent/40 transition-colors">
+              <div className="lg:col-span-6 h-[340px] sm:h-96 rounded-2xl bg-neutral-950 border border-neutral-800 p-2 sm:p-2.5 overflow-hidden shadow-lg group-hover:border-purple-accent/40 transition-colors">
                 {project.id === "creatorpulse-hub" ? (
                   <CreatorPulsePreview />
                 ) : (
