@@ -113,23 +113,23 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           </h1>
         </div>
 
-        <div
-          className="relative z-10 w-[290px] sm:w-[460px] md:w-[540px] lg:w-[660px] xl:w-[720px] max-w-[92vw] pointer-events-auto transition-transform duration-500 ease-out flex justify-center"
-          style={{
-            transform: `translate3d(${mouseOffset.x * 6}px, ${mouseOffset.y * 5}px, 0)`,
-          }}
-        >
+        <div className="relative z-10 w-[290px] sm:w-[460px] md:w-[540px] lg:w-[660px] xl:w-[720px] max-w-[92vw] pointer-events-auto flex justify-center">
           {/* Subtle soft gradient glow behind Mahir's silhouette */}
           <div className="absolute inset-0 -bottom-10 bg-purple-accent/10 dark:bg-purple-accent/15 blur-3xl rounded-full pointer-events-none -z-10" />
 
           <Image
             src="/mahir-cutout.png"
             alt="Mahir Belim - Operations Executive"
-            width={740}
-            height={740}
+            width={1254}
+            height={1254}
+            quality={100}
+            unoptimized
             priority
-            className="w-full h-auto object-contain [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] drop-shadow-[0_20px_40px_rgba(0,0,0,0.12)] dark:drop-shadow-[0_20px_40px_rgba(0,0,0,0.4)]"
+            className="w-full h-auto object-contain select-none"
           />
+
+          {/* Clean bottom fade overlay (avoids GPU mask-image blur on the portrait) */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-t from-[#EEF2E6] dark:from-[#0C0E12] via-[#EEF2E6]/60 dark:via-[#0C0E12]/60 to-transparent" />
         </div>
       </div>
 

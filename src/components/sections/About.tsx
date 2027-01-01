@@ -28,7 +28,7 @@ export const About: React.FC = () => {
   ];
 
   return (
-    <section id="about" className="py-24 sm:py-32 bg-[#FAF9F5] dark:bg-[#0E1117] transition-colors border-t border-black/[0.05] dark:border-white/5">
+    <section id="about" className="py-16 sm:py-20 bg-[#FAF9F5] dark:bg-[#0E1117] transition-colors border-t border-black/[0.05] dark:border-white/5">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         
         {/* Section Header */}

@@ -66,7 +66,7 @@ export const Experience: React.FC = () => {
   ];
 
   return (
-    <section id="experience" className="py-24 sm:py-32 bg-[#EEF2E6] dark:bg-[#0C0E12] transition-colors border-t border-black/[0.05] dark:border-white/5">
+    <section id="experience" className="py-16 sm:py-20 bg-[#EEF2E6] dark:bg-[#0C0E12] transition-colors border-t border-black/[0.05] dark:border-white/5">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         
         {/* Section Header */}

@@ -220,7 +220,7 @@ export const CreatorPulsePreview: React.FC = () => {
 
 export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
   return (
-    <section id="projects" className="py-24 sm:py-32 bg-[#FAF9F5] dark:bg-[#0E1117] transition-colors border-t border-black/[0.05] dark:border-white/5">
+    <section id="projects" className="py-16 sm:py-20 bg-[#FAF9F5] dark:bg-[#0E1117] transition-colors border-t border-black/[0.05] dark:border-white/5">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         
         {/* Section Header */}

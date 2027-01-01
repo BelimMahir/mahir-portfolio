@@ -35,7 +35,7 @@ export const SpecialSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-28 sm:py-36 bg-[#FAF9F5] dark:bg-[#0E1117] transition-colors border-t border-black/[0.05] dark:border-white/5 overflow-hidden">
+    <section className="py-16 sm:py-24 bg-[#FAF9F5] dark:bg-[#0E1117] transition-colors border-t border-black/[0.05] dark:border-white/5 overflow-hidden">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         
         {/* Very Large Headline */}

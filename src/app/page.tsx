@@ -5,6 +5,7 @@ import { FloatingDock } from "@/components/layout/FloatingDock";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { AnimatedBackground } from "@/components/ui/AnimatedBackground";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { MarqueeStrip } from "@/components/ui/MarqueeStrip";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Experience } from "@/components/sections/Experience";
@@ -53,6 +54,9 @@ export default function Home() {
       <main className="relative z-10">
         {/* Hero Section: Centered Portrait, Giant Outlined Typography, Parallax */}
         <Hero onOpenResume={() => setIsResumeOpen(true)} />
+
+        {/* Smooth Infinite Operational Capabilities Marquee */}
+        <MarqueeStrip />
 
         {/* Section 1: About Me */}
         <About />

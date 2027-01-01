@@ -6,7 +6,7 @@ import { LinkedInIcon } from "@/components/ui/Icons";
 
 export const Contact: React.FC = () => {
   return (
-    <section id="contact" className="py-24 sm:py-32 bg-[#FAF9F5] dark:bg-[#0E1117] transition-colors border-t border-black/[0.05] dark:border-white/5">
+    <section id="contact" className="py-16 sm:py-20 bg-[#FAF9F5] dark:bg-[#0E1117] transition-colors border-t border-black/[0.05] dark:border-white/5">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         
         {/* Very Large Headline */}

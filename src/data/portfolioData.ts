@@ -618,9 +618,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     category: "Analytics & Reporting",
-    description: "Data-driven performance tracking, business visibility, and MIS reporting.",
+    description: "Data-driven performance tracking, analytics, and business visibility.",
     skills: [
-      "MIS Reporting",
       "Data Analysis",
       "KPI & Performance Tracking",
     ],
